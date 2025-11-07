@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Text?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/11.0.14-internal"
+            fx:controller="org.example.flashcardapp.controllers.CreateSetController"
+            prefHeight="769.0" prefWidth="1090.0"
+            fitToWidth="true" fitToHeight="true"
+            pannable="true" style="-fx-background: transparent;"
+            hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+
+    <VBox style="-fx-background-color: linear-gradient(to bottom right, #8A2BE2, #DA70D6);"
+          spacing="20" alignment="TOP_CENTER">
+
+        <!-- Title -->
+        <Text fill="white" text="FlashcardApp" style="-fx-font-size: 80px; -fx-font-family: Arial;">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.3)" radius="5"/>
+            </effect>
+        </Text>
+
+        <!-- Box to write the name of the new set -->
+        <TextField fx:id="setNameField" promptText="Enter name of new set"
+                   style="-fx-font-size: 20px;
+                   -fx-background-color: rgba(255,255,255,0.3); -fx-text-fill: white;
+                   -fx-prompt-text-fill: white; -fx-background-radius: 15;-fx-padding: 10;
+                    -fx-pref-width: 600; -fx-max-width: 1000; "/>
+
+        <!-- Container for flashcards -->
+        <VBox fx:id="flashcardContainer" spacing="20" alignment="TOP_CENTER"/>
+
+    </VBox>
+</ScrollPane>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Text?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/11.0.14-internal"
+            fx:controller="org.example.flashcardapp.controllers.MainController"
+            prefHeight="769.0" prefWidth="1090.0"
+            fitToWidth="true"
+            fitToHeight="true"
+            pannable="true"
+            style="-fx-background: transparent;"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED">
+
+    <VBox fx:id="backgroundContainer"
+          style="-fx-background-color: linear-gradient(to bottom right, #8A2BE2, #DA70D6);"
+          spacing="40" alignment="TOP_CENTER"
+          minHeight="-Infinity"
+          prefHeight="-Infinity"
+          fillWidth="true">
+
+        <!-- Title -->
+        <Text fill="white" text="FlashcardApp" style="-fx-font-size: 80px; -fx-font-family: Arial;">
+            <effect>
+                <DropShadow color="rgba(0,0,0,0.3)" radius="5"/>
+            </effect>
+        </Text>
+
+        <!-- Space for three identical columns holding flashcard set boxes -->
+        <GridPane fx:id="gridPane"
+                  alignment="CENTER"
+                  hgap="40" vgap="10"
+                  maxWidth="-Infinity">
+
+            <!-- Column constraints (3 equal-width columns) -->
+            <columnConstraints>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+                <ColumnConstraints percentWidth="33"/>
+            </columnConstraints>
+
+            <!-- Row constraints -->
+            <rowConstraints>
+                <RowConstraints percentHeight="100"/>
+            </rowConstraints>
+
+        </GridPane>
+    </VBox>
+</ScrollPane>
